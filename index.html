@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benjamin Zaragoza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bg:        #0A0A0F;
+      --bg2:       #111118;
+      --surface:   #16161F;
+      --border:    rgba(255,255,255,0.07);
+      --accent:    #6C63FF;
+      --accent2:   #FF6B6B;
+      --white:     #F0EEE9;
+      --muted:     #8B8B9A;
+      --font:      'Montserrat', sans-serif;
+      --radius:    12px;
+      --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ─── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── SCROLLBAR ───────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,15,0);
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,15,0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 8rem 2rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
+    }
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-title .line span {
+      display: block;
+      opacity: 0;
+      transform: translateY(110%);
+      animation: slideUp 0.8s forwards cubic-bezier(0.16,1,0.3,1);
+    }
+    .hero-title .line:nth-child(1) span { animation-delay: 0.35s; }
+    .hero-title .line:nth-child(2) span { animation-delay: 0.5s; }
+    .hero-title .accent-word { color: var(--accent); }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s 0.75s forwards;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s 0.95s forwards;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #8078ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(108,99,255,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* accent line */
+    .hero-line {
+      position: absolute;
+      bottom: 3rem; left: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 1.2s forwards;
+    }
+    .hero-line::before {
+      content: '';
+      display: block;
+      width: 48px; height: 2px;
+      background: var(--accent);
+    }
+    .hero-line span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(108,99,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,99,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    section, nav, footer { position: relative; z-index: 1; }
+
+    /* ─── SOBRE MÍ ────────────────────────────────────────── */
+    #sobre-mi {
+      padding: 7rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .sobre-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .sobre-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .sobre-body {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .sobre-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.03em;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .sobre-visual {
+      position: relative;
+    }
+    .sobre-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .sobre-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(108,99,255,0.2), transparent 70%);
+      border-radius: 50%;
+    }
+    .sobre-card-quote {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .sobre-card-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--white);
+      font-style: italic;
+    }
+    .sobre-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .tag {
+      background: rgba(108,99,255,0.1);
+      border: 1px solid rgba(108,99,255,0.25);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── SERVICIOS ───────────────────────────────────────── */
+    #servicios {
+      padding: 7rem 2rem;
+      background: var(--bg2);
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 0.75rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-card:hover {
+      border-color: rgba(108,99,255,0.35);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .card-icon {
+      width: 48px; height: 48px;
+      background: rgba(108,99,255,0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: gap 0.25s;
+    }
+    .card-link:hover { gap: 0.7rem; }
+
+    /* ─── TESTIMONIOS ─────────────────────────────────────── */
+    #testimonios {
+      padding: 7rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: var(--transition);
+    }
+    .testi-card:hover {
+      border-color: rgba(108,99,255,0.3);
+      transform: translateY(-4px);
+    }
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1.25rem;
+      color: #FFD166;
+      font-size: 0.85rem;
+    }
+    .testi-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testi-text::before { content: '\201C'; }
+    .testi-text::after  { content: '\201D'; }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .testi-role {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── CONTACTO ────────────────────────────────────────── */
+    #contacto {
+      padding: 7rem 2rem;
+      background: var(--bg2);
+    }
+    .contact-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-wrap .section-title { margin-bottom: 0.75rem; }
+    .contact-wrap .section-sub { margin-bottom: 3rem; }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    input, textarea, select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      color: var(--white);
+      transition: border-color 0.25s, box-shadow 0.25s;
+      outline: none;
+      width: 100%;
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+    }
+    textarea { resize: vertical; min-height: 130px; }
+    select option { background: var(--surface); }
+    .form-submit {
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      padding: 1rem 3rem;
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-submit:hover {
+      background: #8078ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(108,99,255,0.4);
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2.5rem;
+      background: rgba(108,99,255,0.08);
+      border: 1px solid rgba(108,99,255,0.25);
+      border-radius: 16px;
+      margin-top: 1rem;
+    }
+    .form-success .success-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .form-success h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .form-success p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.25s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      border-color: var(--accent);
+      background: rgba(108,99,255,0.1);
+      transform: translateY(-2px);
+    }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── DIVIDER ─────────────────────────────────────────── */
+    .divider {
+      width: 100%; height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── SCROLL REVEAL ───────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ─── KEYFRAMES ───────────────────────────────────────── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── REDUCED MOTION ──────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, .reveal { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .hero-title .line span,
+      .hero-eyebrow, .hero-sub, .hero-cta, .hero-line { opacity: 1; transform: none; }
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #sobre-mi { grid-template-columns: 1fr; gap: 3rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .sobre-stats { gap: 1.5rem; }
+    }
+    @media (min-width: 681px) {
+      .mobile-menu { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-logo">B<span>.</span>Zaragoza</div>
+    <ul class="nav-links">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#testimonios">Testimonios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre-mi"    onclick="closeMobile()">Sobre mí</a>
+    <a href="#servicios"   onclick="closeMobile()">Servicios</a>
+    <a href="#testimonios" onclick="closeMobile()">Testimonios</a>
+    <a href="#contacto"    onclick="closeMobile()">Contacto</a>
+  </div>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section id="hero">
+    <p class="hero-eyebrow">Disponible para nuevos proyectos</p>
+    <h1 class="hero-title">
+      <span class="line"><span>Hola, soy</span></span>
+      <span class="line"><span>Benjamin <span class="accent-word">Zaragoza</span></span></span>
+    </h1>
+    <p class="hero-sub">Ayudo a marcas y personas a construir su presencia digital con estrategia, creatividad y resultados reales.</p>
+    <div class="hero-cta">
+      <a href="#servicios" class="btn btn-primary">Ver servicios →</a>
+      <a href="#contacto"  class="btn btn-outline">Hablemos</a>
+    </div>
+    <div class="hero-line">
+      <span>Scroll para explorar</span>
+    </div>
+  </section>
+
+  <!-- ── SOBRE MÍ ──────────────────────────────────────────── -->
+  <section id="sobre-mi">
+    <div class="sobre-content reveal">
+      <p class="sobre-label">Sobre mí</p>
+      <h2 class="sobre-title">Pasión por el trabajo bien hecho</h2>
+      <p class="sobre-body">Soy un profesional con más de 5 años de experiencia creando soluciones digitales que conectan marcas con las personas correctas. Combino pensamiento estratégico con ejecución técnica para entregar resultados que realmente importan.</p>
+      <p class="sobre-body">Me especializo en entender tus objetivos de negocio y traducirlos en acciones concretas que generan impacto medible.</p>
+      <div class="sobre-stats">
+        <div>
+          <div class="stat-num">50<span>+</span></div>
+          <div class="stat-label">Proyectos</div>
+        </div>
+        <div>
+          <div class="stat-num">5<span>+</span></div>
+          <div class="stat-label">Años de exp.</div>
+        </div>
+        <div>
+          <div class="stat-num">98<span>%</span></div>
+          <div class="stat-label">Satisfacción</div>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-visual reveal reveal-delay-2">
+      <div class="sobre-card">
+        <div class="sobre-card-quote">"</div>
+        <p class="sobre-card-text">El mejor trabajo no es el que luce bien en pantalla, sino el que resuelve problemas reales para personas reales.</p>
+        <div class="sobre-tags">
+          <span class="tag">Estrategia Digital</span>
+          <span class="tag">Diseño Web</span>
+          <span class="tag">Marketing</span>
+          <span class="tag">Branding</span>
+          <span class="tag">SEO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── SERVICIOS ────────────────────────────────────────── -->
+  <section id="servicios">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label">Lo que hago</p>
+        <h2 class="section-title">Servicios diseñados<br>para tu crecimiento</h2>
+        <p class="section-sub">Cada servicio está pensado para generar impacto real en tu negocio.</p>
+      </div>
+      <div class="cards-grid">
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Diseño & Desarrollo Web</h3>
+          <p class="card-desc">Sitios web modernos, rápidos y optimizados que convierten visitantes en clientes. Desde landing pages hasta plataformas completas.</p>
+          <span class="card-link">Ver más →</span>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="card-icon">📈</div>
+          <h3 class="card-title">Estrategia Digital</h3>
+          <p class="card-desc">Definimos juntos el camino más efectivo para alcanzar tus metas: posicionamiento, audiencia, canales y métricas de éxito.</p>
+          <span class="card-link">Ver más →</span>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Identidad de Marca</h3>
+          <p class="card-desc">Creamos una identidad visual coherente y memorable que comunica quién sos, qué ofrecés y por qué sos la mejor opción.</p>
+          <span class="card-link">Ver más →</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── TESTIMONIOS ───────────────────────────────────────── -->
+  <section id="testimonios">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label">Testimonios</p>
+        <h2 class="section-title">Lo que dicen quienes<br>ya trabajaron conmigo</h2>
+      </div>
+      <div class="testi-grid">
+
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Benjamin transformó por completo nuestra presencia online. En tres meses duplicamos el tráfico y las consultas entrantes subieron un 70%.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MR</div>
+            <div>
+              <div class="testi-name">María Rodríguez</div>
+              <div class="testi-role">CEO · Studio MR</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Profesionalismo, claridad y resultados. Nuestra nueva web superó todas nuestras expectativas en tiempo récord. Muy recomendado.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">LC</div>
+            <div>
+              <div class="testi-name">Lucas Carrillo</div>
+              <div class="testi-role">Fundador · LC Consulting</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-3">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Lo que más valoro es que entiende el negocio antes de proponer soluciones. Trabajar con Benjamin fue una decisión que cambió nuestra marca.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">SV</div>
+            <div>
+              <div class="testi-name">Sofía Vega</div>
+              <div class="testi-role">Directora · Vega Brand</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── CONTACTO ──────────────────────────────────────────── -->
+  <section id="contacto">
+    <div class="contact-wrap">
+      <div class="section-header reveal">
+        <p class="section-label">Contacto</p>
+        <h2 class="section-title">¿Listo para empezar?</h2>
+        <p class="section-sub">Contame sobre tu proyecto y te respondo en menos de 24 horas.</p>
+      </div>
+
+      <div class="contact-form reveal" id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="tu@email.com" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="servicio">Servicio de interés</label>
+          <select id="servicio">
+            <option value="" disabled selected>Seleccioná un servicio</option>
+            <option>Diseño & Desarrollo Web</option>
+            <option>Estrategia Digital</option>
+            <option>Identidad de Marca</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" placeholder="Contame sobre tu proyecto, objetivos o cualquier consulta..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button class="btn-submit" onclick="submitForm()">Enviar mensaje</button>
+        </div>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✦</div>
+        <h3>¡Mensaje enviado!</h3>
+        <p>Gracias por escribir. Te responderé en menos de 24 horas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">B<span>.</span>Zaragoza</div>
+      <ul class="footer-links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-link" aria-label="Instagram">ig</a>
+        <a href="#" class="social-link" aria-label="Twitter/X">x</a>
+      </div>
+      <p class="footer-copy">© 2025 Benjamin Zaragoza · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ────────────────────────────────────────────── -->
+  <script>
+    /* NAV scroll */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* Mobile menu */
+    const toggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMobile() {
+      toggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* Scroll reveal */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    /* Form submit */
+    function submitForm() {
+      const nombre  = document.getElementById('nombre').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !email || !servicio || !mensaje) {
+        /* shake empty fields */
+        [nombre, email, servicio, mensaje].forEach((val, i) => {
+          const ids = ['nombre','email','servicio','mensaje'];
+          if (!val) {
+            const el = document.getElementById(ids[i]);
+            el.style.borderColor = '#FF6B6B';
+            el.style.boxShadow = '0 0 0 3px rgba(255,107,107,0.15)';
+            setTimeout(() => {
+              el.style.borderColor = '';
+              el.style.boxShadow = '';
+            }, 2000);
+          }
+        });
+        return;
+      }
+
+      document.getElementById('contactForm').style.display = 'none';
+      const success = document.getElementById('formSuccess');
+      success.style.display = 'block';
+      setTimeout(() => { success.style.opacity = '1'; }, 10);
+    }
+  </script>
+</body>
+</html>
